@@ -1,47 +1,25 @@
-<?php
+<?php 
 
-class Vehicle
-{
-    public function __construct(
-        protected string $brand,
-        protected int $year
-    ) {}
-
-    public function getInfo(): string
-    {
-        return "{$this->brand} ({$this->year})";
+    $firstName = "Soleiman";
+    $nickName = "Salomon";
+    define("ConstVariable","URL");
+    $age = 22;
+    if($age > 18){
+        echo "You are adult...";
     }
 
-    public function startEngine(): string
-    {
-        return "runned";
-    }
-}
+?>
 
-class Car extends Vehicle
-{
-    public function __construct(
-        string $brand,
-        int $year,
-        private int $doors = 4
-    ) {
-       
-        parent::__construct($brand, $year);
-    }
-
-   
-    public function startEngine(): string
-    {
-        return parent::getInfo() . "start";
-    }
-
-    public function getDoors(): int
-    {
-        return $this->doors;
-    }
-}
-
-$car = new Car("Toyota", 2024, 4);
-echo $car->getInfo() . PHP_EOL;     
-echo $car->startEngine() . PHP_EOL; 
-echo $car->getDoors() . PHP_EOL;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP TUTORIAL</title>
+</head>
+<body>
+    <h3><?php echo $firstName ?> </h3>
+    <h3><?php echo $nickName ?> </h3>
+    <h3><?php echo ConstVariable ?> </h3>
+</body>
+</html>
