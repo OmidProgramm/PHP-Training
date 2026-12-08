@@ -1,39 +1,47 @@
 <?php
 
-trait Logger
+class Vehicle
 {
-    public function log(string $message): void
+    public function __construct(
+        protected string $brand,
+        protected int $year
+    ) {}
+
+    public function getInfo(): string
     {
-        $time = date('Y-m-d H:i:s');
-        echo "[{$time}] {$message}" . PHP_EOL;
+        return "{$this->brand} ({$this->year})";
+    }
+
+    public function startEngine(): string
+    {
+        return "runned";
     }
 }
 
-class OrderService
+class Car extends Vehicle
 {
-    use Logger;
-
-    public function createOrder(int $orderId): void
-    {
-      
-        $this->log("سفارش جدید با شناسه #{$orderId} ثبت شد.");
-    }
-}
-
-class PaymentService
-{
-    use Logger;
-
-    public function pay(int $orderId, float $amount): void
-    {
+    public function __construct(
+        string $brand,
+        int $year,
+        private int $doors = 4
+    ) {
        
-        $this->log("مبلغ {$amount} برای سفارش #{$orderId} پرداخت شد.");
+        parent::__construct($brand, $year);
+    }
+
+   
+    public function startEngine(): string
+    {
+        return parent::getInfo() . "start";
+    }
+
+    public function getDoors(): int
+    {
+        return $this->doors;
     }
 }
 
-
-$order = new OrderService();
-$order->createOrder(101);
-
-$payment = new PaymentService();
-$payment->pay(101, 250000);
+$car = new Car("Toyota", 2024, 4);
+echo $car->getInfo() . PHP_EOL;     
+echo $car->startEngine() . PHP_EOL; 
+echo $car->getDoors() . PHP_EOL;
