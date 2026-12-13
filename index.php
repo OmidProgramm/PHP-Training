@@ -4,10 +4,12 @@ $data = [
     ["firstName"=>"mid","lastName"=>"up"],
     ["firstName"=>"first","lastName"=>"down"],
 ];
-$i = 0;
+
 foreach($data as $item){
-    $i++;
+    foreach($item as $key => $value){
+        echo $key. " => " .$value ."<br>";
+    }
 }
-echo $i;
+
 
 
