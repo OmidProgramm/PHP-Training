@@ -1,8 +1,20 @@
 <?php
+
+session_start();
+if(isset($_SESSION["username"])){
+
+   echo $_SESSION["username"];
+}else{
+   echo "PLS Set SESSION";
+}
+
+
+
+
 /* $firstname = $_POST["firstname"];
 $lastname = $_POST["lastname"];
 $email = $_POST["email"];
-$comment = $_POST["comment"]; */
+$comment = $_POST["comment"]; 
  $flag = true;
 $image = $_FILES["image"];
 echo "<pre>";
@@ -10,8 +22,8 @@ print_r($image);
 echo "</pre>"; 
 $imageName = $image["name"];
 
-$directory = "./images/data/$imageName";
-$fileType = pathinfo($directory, PATHINFO_EXTENSION);
+$fileType = pathinfo($imageName, PATHINFO_EXTENSION);
+$directory = "./images/data/".sha1(time()).".".$fileType;
 
  if($fileType !== "png" && $fileType !== "jpg"){
     $flag = false;
@@ -26,24 +38,11 @@ $fileType = pathinfo($directory, PATHINFO_EXTENSION);
     move_uploaded_file($image["tmp_name"],$directory);
     echo "success";
    
-    header("Location:index.php");
- }
-
-
-
-
-
-
-
-
-
-
-
-
-
+    header("Location:,/");
+ }*/
 
 ?>
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -54,4 +53,4 @@ $fileType = pathinfo($directory, PATHINFO_EXTENSION);
 <body >
     <a href="index.php">send parmeter</a>
 </body>
-</html>
+</html> -->
