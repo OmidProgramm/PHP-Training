@@ -92,3 +92,14 @@ textarea{
     background-color: rgb(31, 30, 30);
     text-align: center;
   }
+  .wrong{
+    width: 400px;
+    margin: 20px auto;
+    background-color: rgb(241, 69, 69);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+  }

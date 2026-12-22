@@ -1,12 +1,8 @@
 <?php
 session_start();
-$_SESSION["username"] = "Name One";
 
-
-
-
- 
-
+setcookie("identity","Omidvari",time()+100,"/");
+echo $_COOKIE['identity'];
 
 
 ?>
@@ -19,12 +15,20 @@ $_SESSION["username"] = "Name One";
     <link rel="stylesheet" href="./style.css">
 </head>
 <body >
+    <?php if(isset($_SESSION["wrong"])): ?>
+        <h3 class="wrong"> <?php echo $_SESSION["wrong"]; ?> </h3>
+    <?php endif ?>
+    <?php if(isset($_SESSION["password"])): ?>
+        <h3> <?php header("Location:./admin.php"); ?> </h3>
+    <?php endif ?>
  
-    <form action="./data.php" method="POST" enctype="multipart/form-data">
+    <form action="./check.php" method="POST" enctype="multipart/form-data">
         <label for="firstname">Name</label>
         <input type="text" name="firstname" id="firstname" placeholder="Enter your firstname">
         <label for="lastname">Last Name</label>
         <input type="text" name="lastname" id="lastname" placeholder="Enter your lastname">
+        <label for="password">Password</label>
+        <input type="text" name="password" id="password" placeholder="Enter your password">
 
         <label for="email">Email</label>
         <input type="text" name="email" id="email" placeholder="example@domain.com">
@@ -35,6 +39,8 @@ $_SESSION["username"] = "Name One";
 
         <input type="submit" value="Submit">
     </form>
+    <?php $_SESSION["wrong"] = null; ?>
+     
 </body>
 </html>
 
