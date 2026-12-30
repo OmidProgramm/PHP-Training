@@ -9,4 +9,8 @@ if(isset($_SESSION["username"])){
    header("Location:/");
 }
 
+$data =[true, false, "test"];
+foreach($data as $key => $value){
+   echo $key." => ".$value;
+}
 
