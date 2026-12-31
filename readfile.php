@@ -2,7 +2,7 @@
 
 
 
-/*
+
 function divide($x,$y){
     if($y ===0){
         throw new Exception("Value is 0");
@@ -34,6 +34,6 @@ foreach($result as $items){
         echo "$key => $value";
     }
     echo "<br>=====================<br>";
-} */
+} 
 
 
