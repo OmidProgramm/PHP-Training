@@ -27,13 +27,13 @@ try {
     {"firstName":"Hartmut","lastName":"Fischer"}
 ]';
 
-$result = json_decode($data);
+/* $result = json_decode($data);
 
 foreach($result as $items){
     foreach($items as $key => $value){
         echo "$key => $value";
     }
     echo "<br>=====================<br>";
-} 
+}  */
 
 
